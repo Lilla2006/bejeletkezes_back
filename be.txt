@@ -1,0 +1,137 @@
+body {
+    display:flex; align-items:center; justify-content:center; 
+    height:100vh; margin:0; font-family:sans-serif; 
+    background:#c2eff7; 
+}
+
+.card { 
+    width:350px; background:#fff; padding:20px; border-radius:10px; 
+    box-shadow:0 0 10px rgba(0,0,0,0.1); 
+}
+
+.tabs { 
+    display:flex; margin-bottom:15px; 
+}
+
+.tabs button {
+    flex:1; padding:10px; cursor:pointer; border:none; 
+    background:#ddd; font-weight:bold; border-radius:8px 8px 0 0;
+}
+
+.tabs button.active { 
+    background:#4f46e5; color:#fff; 
+}
+
+form { 
+    display:none; flex-direction:column; gap:10px; 
+}
+
+form.active { 
+    display:flex; 
+}
+
+input { 
+    padding:8px; border:1px solid #ccc; border-radius:6px; 
+}
+
+.error { 
+    color:red; font-size:13px; 
+}
+
+.success { 
+    color:green; font-size:13px; 
+}
+
+button.submit { 
+    background:#4f46e5; color:#fff; border:none; padding:10px; border-radius:6px; cursor:pointer; 
+}
+
+input[type="password"] {
+    -webkit-text-security: '*';
+}
+
+
+const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+
+  const tabLogin = document.getElementById('tab-login');
+  const tabRegister = document.getElementById('tab-register');
+  const formLogin = document.getElementById('login');
+  const formRegister = document.getElementById('register');
+
+  tabLogin.onclick = () => {
+    tabLogin.classList.add('active'); tabRegister.classList.remove('active');
+    formLogin.classList.add('active'); formRegister.classList.remove('active');
+    console.log = tabLogin;
+  };
+  tabRegister.onclick = () => {
+    tabRegister.classList.add('active'); tabLogin.classList.remove('active');
+    formRegister.classList.add('active'); formLogin.classList.remove('active');
+  };
+
+  formLogin.onsubmit = e => {
+    e.preventDefault();
+    document.getElementById('login-email-error').textContent = '';
+    document.getElementById('login-pass-error').textContent = '';
+    document.getElementById('login-msg').textContent = '';
+    const email = document.getElementById('login-email').value.trim();
+    const pass = document.getElementById('login-pass').value;
+    let ok = true;
+    if(!emailRegex.test(email)) { document.getElementById('login-email-error').textContent = 'Érvénytelen email'; ok=false; }
+    if(pass.length < 6) { document.getElementById('login-pass-error').textContent = 'Legalább 6 karakter'; ok=false; }
+    if(ok) document.getElementById('login-msg').textContent = 'Sikeres bejelentkezés (példa)';
+  };
+
+  formRegister.onsubmit = e => {
+    e.preventDefault();
+    document.getElementById('reg-email-error').textContent = '';
+    document.getElementById('reg-pass1-error').textContent = '';
+    document.getElementById('reg-pass2-error').textContent = '';
+    document.getElementById('reg-msg').textContent = '';
+    const email = document.getElementById('reg-email').value.trim();
+    const p1 = document.getElementById('reg-pass1').value;
+    const p2 = document.getElementById('reg-pass2').value;
+    let ok = true;
+    if(!emailRegex.test(email)) { document.getElementById('reg-email-error').textContent = 'Érvénytelen email'; ok=false; }
+    if(p1.length < 6) { document.getElementById('reg-pass1-error').textContent = 'Legalább 6 karakter'; ok=false; }
+    if(p1 !== p2) { document.getElementById('reg-pass2-error').textContent = 'A két jelszó nem egyezik'; ok=false; }
+    if(ok) document.getElementById('reg-msg').textContent = 'Sikeres regisztráció (példa)';
+  };
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="be.css">
+    <script src="be.js" defer></script>
+    <title>Bejelentkezés</title>
+</head>
+<body>
+    <div class="card">
+        <div class="tabs">
+          <button id="tab-login" class="active">Bejelentkezés</button>
+          <button id="tab-register">Regisztráció</button>
+        </div>
+    
+        <form id="login" class="active">
+          <input type="email" id="login-email" placeholder="Email" required>
+          <div id="login-email-error" class="error"></div>
+          <input type="password" id="login-pass" placeholder="Jelszó" required>
+          <div id="login-pass-error" class="error"></div>
+          <button type="submit" class="submit">Bejelentkezés</button>
+          <div id="login-msg" class="success"></div>
+        </form>
+    
+        <form id="register">
+          <input type="email" id="reg-email" placeholder="Email" required>
+          <div id="reg-email-error" class="error"></div>
+          <input type="password" id="reg-pass1" placeholder="Jelszó" required>
+          <div id="reg-pass1-error" class="error"></div>
+          <input type="password" id="reg-pass2" placeholder="Jelszó újra" required>
+          <div id="reg-pass2-error" class="error"></div>
+          <button type="submit" class="submit">Regisztráció</button>
+          <div id="reg-msg" class="success"></div>
+        </form>
+      </div>
+</body>
+</html>
